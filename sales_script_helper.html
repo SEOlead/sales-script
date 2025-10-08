@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Скрипт холодных звонков</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    h1 {
+      text-align: center;
+    }
+    .step {
+      margin: 20px 0;
+      padding: 15px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+    }
+    .options button {
+      margin: 5px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      background: #007bff;
+      color: #fff;
+    }
+    .options button:hover {
+      background: #0056b3;
+    }
+    .hidden { display: none; }
+    .hint {
+      font-size: 14px;
+      color: #555;
+      margin-top: 8px;
+      background: #f0f8ff;
+      padding: 8px;
+      border-radius: 6px;
+    }
+    .reset {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .reset button {
+      background: #28a745;
+    }
+    .reset button:hover {
+      background: #1c7c31;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Универсальный скрипт звонка</h1>
+
+    <div id="step1" class="step">
+      <p><strong>Приветствие:</strong><br> «Добрый день, меня зовут [Имя], компания [Агентство]. Мы занимаемся интернет-маркетингом и продвижением бизнеса.»</p>
+      <p class="hint">Цель: расположить к себе собеседника, говорить спокойно и уверенно.</p>
+      <div class="options">
+        <button onclick="nextStep('step2')">Дальше</button>
+      </div>
+    </div>
+
+    <div id="step2" class="step hidden">
+      <p><strong>Квалификация:</strong> Уточняем у клиента:</p>
+      <ul>
+        <li>«У вас уже есть сайт или реклама?»</li>
+        <li>«Каким каналом привлекаете клиентов чаще всего?»</li>
+      </ul>
+      <p class="hint">Задаём 1–2 вопроса, чтобы понять потребности клиента.</p>
+      <div class="options">
+        <button onclick="nextStep('siteNo')">У клиента нет сайта</button>
+        <button onclick="nextStep('adsCheck')">У клиента есть сайт</button>
+      </div>
+    </div>
+
+    <div id="siteNo" class="step hidden">
+      <p><strong>Нет сайта:</strong><br> «Мы делаем сайты под ключ, которые реально приносят заявки.»</p>
+      <p class="hint">Не продаём «дорогой сайт», а говорим о пользе: новые клиенты и заявки.</p>
+      <div class="options">
+        <button onclick="nextStep('present')">К презентации</button>
+      </div>
+    </div>
+
+    <div id="adsCheck" class="step hidden">
+      <p><strong>Есть сайт:</strong> Уточняем про рекламу.</p>
+      <p class="hint">Вопрос: «А реклама у вас уже запущена?»</p>
+      <div class="options">
+        <button onclick="nextStep('adsBad')">Реклама не работает</button>
+        <button onclick="nextStep('vendorCheck')">Реклама работает</button>
+      </div>
+    </div>
+
+    <div id="adsBad" class="step hidden">
+      <p><strong>Реклама не работает:</strong><br> «Мы проводим аудит и оптимизацию, чтобы заявки были дешевле и стабильнее.»</p>
+      <p class="hint">Фокус на экономии бюджета клиента.</p>
+      <div class="options">
+        <button onclick="nextStep('present')">К презентации</button>
+      </div>
+    </div>
+
+    <div id="vendorCheck" class="step hidden">
+      <p><strong>Есть подрядчик:</strong></p>
+      <p class="hint">Спокойно уточняем, довольны ли результатами.</p>
+      <div class="options">
+        <button onclick="nextStep('vendorYes')">Да</button>
+        <button onclick="nextStep('present')">Нет</button>
+      </div>
+    </div>
+
+    <div id="vendorYes" class="step hidden">
+      <p><strong>Работают с подрядчиком:</strong><br> «Часто компании обращаются к нам, чтобы сравнить эффективность и снизить стоимость лида.»</p>
+      <p class="hint">Предлагаем сравнение, а не «смените подрядчика».</p>
+      <div class="options">
+        <button onclick="nextStep('present')">К презентации</button>
+      </div>
+    </div>
+
+    <div id="present" class="step hidden">
+      <p><strong>Мини-презентация:</strong><br> «Мы делаем аудит сайта и рекламы, показываем точки роста и конкретные цифры.»</p>
+      <p class="hint">Важно: коротко и по делу, без перегрузки деталями.</p>
+      <div class="options">
+        <button onclick="nextStep('close')">К закрытию</button>
+      </div>
+    </div>
+
+    <div id="close" class="step hidden">
+      <p><strong>Закрытие:</strong><br> «Предлагаю бесплатно провести аудит. Удобно будет обсудить результаты в Zoom/офисе/по телефону?»</p>
+      <p class="hint">Нужно перевести разговор в конкретное действие.</p>
+      <div class="options">
+        <button onclick="nextStep('obj')">Если возражения</button>
+        <button onclick="nextStep('end')">Согласие</button>
+      </div>
+    </div>
+
+    <div id="obj" class="step hidden">
+      <p><strong>Возражения:</strong></p>
+      <ul>
+        <li>«Неинтересно» → «А если бесплатно проверить текущую рекламу?»</li>
+        <li>«Есть подрядчик» → «Сравнивали стоимость лида с другими?»</li>
+        <li>«Нет бюджета» → «Когда реклама окупается ×2–3, бюджет находится.»</li>
+      </ul>
+      <p class="hint">Главное — не спорить, а предлагать ценность.</p>
+      <div class="options">
+        <button onclick="nextStep('end')">Завершить</button>
+      </div>
+    </div>
+
+    <div id="end" class="step hidden">
+      <p><strong>Финал:</strong><br> Договорились о встрече / отправке КП / перезвоне.</p>
+      <p class="hint">Заканчиваем вежливо, даже если отказ.</p>
+      <div class="reset">
+        <button onclick="resetScript()">Начать заново</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function nextStep(stepId) {
+      document.querySelectorAll('.step').forEach(el => el.classList.add('hidden'));
+      document.getElementById(stepId).classList.remove('hidden');
+    }
+    function resetScript() {
+      document.querySelectorAll('.step').forEach(el => el.classList.add('hidden'));
+      document.getElementById('step1').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
